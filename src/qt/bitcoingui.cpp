@@ -264,6 +264,19 @@ void BitcoinGUI::createActions() {
     sendCoinsMenuAction->setStatusTip(sendCoinsAction->statusTip());
     sendCoinsMenuAction->setToolTip(sendCoinsMenuAction->statusTip());
 
+    bridgeAction = new QAction(
+        platformStyle->SingleColorIcon(":/icons/send"), tr("&Bridge"), this);
+    bridgeAction->setStatusTip(tr("Bridge DVT to a BSC/EVM address"));
+    bridgeAction->setToolTip(bridgeAction->statusTip());
+    bridgeAction->setCheckable(true);
+    bridgeAction->setShortcut(
+        QKeySequence(Qt::ALT + static_cast<int>(Qt::Key_6)));
+    tabGroup->addAction(bridgeAction);
+
+    bridgeMenuAction = new QAction(bridgeAction->text() + "...", this);
+    bridgeMenuAction->setStatusTip(bridgeAction->statusTip());
+    bridgeMenuAction->setToolTip(bridgeAction->statusTip());
+
     receiveCoinsAction = new QAction(
         platformStyle->SingleColorIcon(":/icons/receiving_addresses"),
         tr("&Receive"), this);
@@ -316,6 +329,14 @@ void BitcoinGUI::createActions() {
             [this] { showNormalIfMinimized(); });
     connect(sendCoinsMenuAction, &QAction::triggered,
             [this] { gotoSendCoinsPage(); });
+    connect(bridgeAction, &QAction::triggered,
+            [this] { showNormalIfMinimized(); });
+    connect(bridgeAction, &QAction::triggered, this,
+            &BitcoinGUI::gotoBridgePage);
+    connect(bridgeMenuAction, &QAction::triggered,
+            [this] { showNormalIfMinimized(); });
+    connect(bridgeMenuAction, &QAction::triggered, this,
+            &BitcoinGUI::gotoBridgePage);
     connect(receiveCoinsAction, &QAction::triggered,
             [this] { showNormalIfMinimized(); });
     connect(receiveCoinsAction, &QAction::triggered, this,
@@ -590,6 +611,7 @@ void BitcoinGUI::createToolBars() {
         toolbar->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
         toolbar->addAction(overviewAction);
         toolbar->addAction(sendCoinsAction);
+        toolbar->addAction(bridgeAction);
         toolbar->addAction(receiveCoinsAction);
         toolbar->addAction(historyAction);
         toolbar->addAction(nftsAction);
@@ -778,6 +800,8 @@ void BitcoinGUI::setWalletActionsEnabled(bool enabled) {
     overviewAction->setEnabled(enabled);
     sendCoinsAction->setEnabled(enabled);
     sendCoinsMenuAction->setEnabled(enabled);
+    bridgeAction->setEnabled(enabled);
+    bridgeMenuAction->setEnabled(enabled);
     receiveCoinsAction->setEnabled(enabled);
     receiveCoinsMenuAction->setEnabled(enabled);
     historyAction->setEnabled(enabled);
@@ -834,6 +858,7 @@ void BitcoinGUI::createTrayIconMenu() {
 #endif
     if (enableWallet) {
         trayIconMenu->addAction(sendCoinsMenuAction);
+        trayIconMenu->addAction(bridgeMenuAction);
         trayIconMenu->addAction(receiveCoinsMenuAction);
         trayIconMenu->addSeparator();
         trayIconMenu->addAction(signMessageAction);
@@ -932,6 +957,13 @@ void BitcoinGUI::gotoSendCoinsPage(QString addr) {
     sendCoinsAction->setChecked(true);
     if (walletFrame) {
         walletFrame->gotoSendCoinsPage(addr);
+    }
+}
+
+void BitcoinGUI::gotoBridgePage() {
+    bridgeAction->setChecked(true);
+    if (walletFrame) {
+        walletFrame->gotoBridgePage();
     }
 }
 

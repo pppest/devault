@@ -53,6 +53,11 @@ void WalletInit::AddWalletOptions() const {
                   "limitation (default: %u)",
                   DEFAULT_AVOIDPARTIALSPENDS),
         ArgsManager::ALLOW_ANY, OptionsCategory::WALLET);
+    gArgs.AddArg(
+        "-bridgeaddress=<addr>",
+        "Default bridge custody address used by bridgesend when no explicit "
+        "bridge_addr is provided.",
+        ArgsManager::ALLOW_ANY, OptionsCategory::WALLET);
 
     gArgs.AddArg("-disablewallet",
                  "Do not load the wallet and disable wallet RPC calls", ArgsManager::ALLOW_ANY,

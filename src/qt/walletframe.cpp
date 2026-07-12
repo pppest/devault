@@ -152,6 +152,13 @@ void WalletFrame::gotoSendCoinsPage(QString addr) {
     }
 }
 
+void WalletFrame::gotoBridgePage() {
+    QMap<WalletModel *, WalletView *>::const_iterator i;
+    for (i = mapWalletViews.constBegin(); i != mapWalletViews.constEnd(); ++i) {
+        i.value()->gotoBridgePage();
+    }
+}
+
 void WalletFrame::gotoSignMessageTab(QString addr) {
     WalletView *walletView = currentWalletView();
     if (walletView) {

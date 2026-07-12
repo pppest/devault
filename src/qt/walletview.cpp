@@ -12,6 +12,7 @@
 #include <qt/addressbookpage.h>
 #include <qt/askpassphrasedialog.h>
 #include <qt/bitcoingui.h>
+#include <qt/bridgedialog.h>
 #include <qt/clientmodel.h>
 #include <qt/dnftpage.h>
 #include <qt/guiutil.h>
@@ -65,6 +66,7 @@ WalletView::WalletView(const PlatformStyle *_platformStyle,
 
     receiveCoinsPage = new ReceiveCoinsDialog(platformStyle);
     sendCoinsPage = new SendCoinsDialog(platformStyle, walletModel);
+    bridgePage = new BridgeDialog(platformStyle);
     dnftPage = new DnftPage(platformStyle);
 
     usedSendingAddressesPage =
@@ -78,6 +80,7 @@ WalletView::WalletView(const PlatformStyle *_platformStyle,
     addWidget(transactionsPage);
     addWidget(receiveCoinsPage);
     addWidget(sendCoinsPage);
+    addWidget(bridgePage);
     addWidget(dnftPage);
 
     // Clicking on a transaction on the overview pre-selects the transaction on
@@ -101,6 +104,7 @@ WalletView::WalletView(const PlatformStyle *_platformStyle,
     // Pass through messages from sendCoinsPage
     connect(sendCoinsPage, &SendCoinsDialog::message, this,
             &WalletView::message);
+    connect(bridgePage, &BridgeDialog::message, this, &WalletView::message);
     // Pass through messages from transactionView
     connect(transactionView, &TransactionView::message, this,
             &WalletView::message);
@@ -152,6 +156,7 @@ void WalletView::setClientModel(ClientModel *_clientModel) {
 
     overviewPage->setClientModel(_clientModel);
     sendCoinsPage->setClientModel(_clientModel);
+    bridgePage->setClientModel(_clientModel);
 }
 
 void WalletView::transactionDoubleSpent(const TxId txId, const DspId dspId) {
@@ -185,6 +190,7 @@ void WalletView::setWalletModel(WalletModel *_walletModel) {
     overviewPage->setWalletModel(_walletModel);
     receiveCoinsPage->setModel(_walletModel);
     sendCoinsPage->setModel(_walletModel);
+    bridgePage->setModel(_walletModel);
     dnftPage->setWalletModel(_walletModel);
     usedReceivingAddressesPage->setModel(
         _walletModel ? _walletModel->getAddressTableModel() : nullptr);
@@ -271,6 +277,10 @@ void WalletView::gotoSendCoinsPage(QString addr) {
     if (!addr.isEmpty()) {
         sendCoinsPage->setAddress(addr);
     }
+}
+
+void WalletView::gotoBridgePage() {
+    setCurrentWidget(bridgePage);
 }
 
 void WalletView::gotoNftPage() {

@@ -13,6 +13,7 @@
 #include <QStackedWidget>
 
 class BitcoinGUI;
+class BridgeDialog;
 class ClientModel;
 class DnftPage;
 class OverviewPage;
@@ -73,6 +74,7 @@ private:
     QWidget *transactionsPage;
     ReceiveCoinsDialog *receiveCoinsPage;
     SendCoinsDialog *sendCoinsPage;
+    BridgeDialog *bridgePage{nullptr};
     DnftPage *dnftPage; // DeVault 4G: the digital-artifacts (DNFT) tab
     AddressBookPage *usedSendingAddressesPage;
     AddressBookPage *usedReceivingAddressesPage;
@@ -91,6 +93,8 @@ public Q_SLOTS:
     void gotoReceiveCoinsPage();
     /** Switch to send coins page */
     void gotoSendCoinsPage(QString addr = "");
+    /** Switch to the DVT-to-BSC/EVM bridge page. */
+    void gotoBridgePage();
     /** DeVault 4G: switch to the digital-artifacts (DNFT) page */
     void gotoNftPage();
 

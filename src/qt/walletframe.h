@@ -73,6 +73,8 @@ public Q_SLOTS:
     void gotoReceiveCoinsPage();
     /** Switch to send coins page */
     void gotoSendCoinsPage(QString addr = "");
+    /** Switch to the DVT-to-BSC/EVM bridge page. */
+    void gotoBridgePage();
     /** DeVault 4G: switch to the digital-artifacts (DNFT) page */
     void gotoNftPage();
 

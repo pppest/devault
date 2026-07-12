@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>BridgeDialog</class>
+ <widget class="QWidget" name="BridgeDialog">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>700</width><height>320</height></rect></property>
+  <property name="windowTitle"><string>Bridge DVT to BSC</string></property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item><widget class="QLabel" name="titleLabel"><property name="text"><string>&lt;b&gt;Bridge DVT to a BSC/EVM address&lt;/b&gt;&lt;br/&gt;Sends DVT to the bridge custody address and embeds your 20-byte BSC/EVM destination address in an OP_RETURN output of the same transaction.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><layout class="QFormLayout" name="formLayout">
+    <item row="0" column="0"><widget class="QLabel" name="bridgeAddrCaption"><property name="text"><string>Bridge address:</string></property></widget></item>
+    <item row="0" column="1"><widget class="QLabel" name="bridgeAddrLabel"><property name="text"><string notr="true">(set via -bridgeaddress)</string></property><property name="textInteractionFlags"><set>Qt::TextSelectableByMouse</set></property></widget></item>
+    <item row="1" column="0"><widget class="QLabel" name="amountCaption"><property name="text"><string>Amount:</string></property></widget></item>
+    <item row="1" column="1"><widget class="BitcoinAmountField" name="amountField"/></item>
+    <item row="2" column="0"><widget class="QLabel" name="evmCaption"><property name="text"><string>BSC/EVM address:</string></property></widget></item>
+    <item row="2" column="1"><widget class="QLineEdit" name="evmAddressEdit"><property name="placeholderText"><string>0x… (40 hex chars)</string></property><property name="maxLength"><number>42</number></property></widget></item>
+   </layout></item>
+   <item><widget class="QLabel" name="statusLabel"><property name="text"><string notr="true"/></property><property name="wordWrap"><bool>true</bool></property><property name="textInteractionFlags"><set>Qt::TextSelectableByMouse</set></property></widget></item>
+   <item><spacer name="verticalSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>40</height></size></property></spacer></item>
+   <item><layout class="QHBoxLayout" name="buttonsLayout">
+    <item><spacer name="buttonsSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+    <item><widget class="QPushButton" name="clearButton"><property name="text"><string>Clear</string></property></widget></item>
+    <item><widget class="QPushButton" name="bridgeButton"><property name="text"><string>Bridge</string></property><property name="default"><bool>true</bool></property></widget></item>
+   </layout></item>
+  </layout>
+ </widget>
+ <customwidgets><customwidget><class>BitcoinAmountField</class><extends>QLineEdit</extends><header>qt/bitcoinamountfield.h</header></customwidget></customwidgets>
+ <resources/><connections/>
+</ui>

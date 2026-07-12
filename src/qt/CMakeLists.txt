@@ -68,6 +68,7 @@ qt5_wrap_ui(UI_GENERATED_HEADERS
 	forms/debugwindow.ui
 	forms/sendcoinsdialog.ui
 	forms/sendcoinsentry.ui
+	forms/bridgedialog.ui
 	forms/signverifymessagedialog.ui
 	forms/transactiondescdialog.ui
 	forms/startoptions.ui
@@ -276,6 +277,7 @@ if(BUILD_BITCOIN_WALLET)
 			recentrequeststablemodel.cpp
 			sendcoinsdialog.cpp
 			sendcoinsentry.cpp
+			bridgedialog.cpp
 			signverifymessagedialog.cpp
 			transactiondesc.cpp
 			transactiondescdialog.cpp

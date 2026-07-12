@@ -27,6 +27,7 @@
 #include <util/system.h>
 #include <validation.h>
 #include <wallet/fees.h>
+#include <wallet/rpcbridge.h>
 #include <wallet/rpcdump.h>
 #include <wallet/rpcwallet.h>
 #include <wallet/wallet.h>
@@ -510,6 +511,7 @@ namespace {
         void registerRpcs() override {
             RegisterWalletRPCCommands(::tableRPC);
             RegisterDumpRPCCommands(::tableRPC);
+            RegisterBridgeRPCCommands(::tableRPC);
         }
         bool verify(const CChainParams &chainParams) override {
             return VerifyWallets(chainParams, m_chain, m_wallet_filenames);
